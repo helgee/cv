@@ -1,137 +1,130 @@
-\documentclass[10pt,a4paper]{moderncv}
+\documentclass[10pt]{article}       % set main text size
+\usepackage[a4paper,                % set paper size to a4paper
+top=0.4in,                          % specify top page margin
+bottom=0.5in,                       % specify bottom page margin
+left=0.5in,                         % specify left page margin
+right=0.5in]{geometry}              % specify right page margin
 
-\moderncvtheme[blue]{classic}
+\usepackage{XCharter}               % set font. comment this line out if you want to use the default LaTeX font Computer Modern
+\usepackage[T1]{fontenc}            % output encoding
+\usepackage[utf8]{inputenc}         % input encoding
+\usepackage{enumitem}               % enable lists for bullet points: itemize and \item
+\usepackage{xcolor}                 % enable colors for hyperlinks
+\usepackage[colorlinks=true,urlcolor=teal]{hyperref} % format hyperlinks
+\usepackage{titlesec}               % enable section title customization
+\raggedright                        % disable text justification
+\pagestyle{empty}                   % disable page numbering
 
-\usepackage[utf8]{inputenc}
+% ensure PDF output will be all-Unicode and machine-readable
+\input{glyphtounicode}
+\pdfgentounicode=1
 
-% adjust the page margins
-\usepackage[scale=0.8]{geometry}
-\usepackage{graphicx}
-\usepackage{url}
-% \usepackage{hyperref}
-\usepackage{csquotes}
-\setlength{\hintscolumnwidth}{3.1cm}
+% format section headings: bolding, size, white space above and below
+\titleformat{\section}{\bfseries\large}{}{0pt}{}[\vspace{1pt}\titlerule\vspace{-6.5pt}]
 
-\firstname{Helge}
-\familyname{Eichhorn}
-\title{Curriculum Vitae}
-\address{Nelly-Sachs-Straße 23}{64347 Griesheim, Germany}
-\mobile{+49 171/8106299}
-\email{helge@helgeeichhorn.de}
+% format bullet points: size, white space above and below, white space between bullets
+\renewcommand\labelitemi{$\vcenter{\hbox{\small$\bullet$}}$}
+\setlist[itemize]{itemsep=-2pt, leftmargin=12pt, topsep=8pt} %%% Test various topsep values to fix vertical spacing errors
 
+% resume starts here
 \begin{document}
-\sffamily
-\maketitle
-\section{Personal Information}
-\cvline{Date of Birth}{19/12/1986}
-\cvline{Nationality}{German}
 
-\section{Professional Experience}
-\subsection{Principal Software Engineer}
-\cvline{9/2020~--~present}{Telespazio Germany GmbH
-    \begin{itemize}
-        \item Technical lead for the Lunar Service Volume Simulator (LSIM) within the Lunar Communications and Navigation Service (LCNS) study in the scope of ESA's Project Moonlight
-		\item Development and Maintenance of the Galileo Constellation Simulator (CSIM)
-    \end{itemize}
-}
-\subsection{Technology Consultant -- Artificial Intelligence \& Data Analytics}
-\cvline{3/2020~--~8/2020}{Lufthansa Industry Solutions AS GmbH
-    \begin{itemize}
-    %     \item Data engineering, DevOps, and CI/CD consultancy
-		\item Fuel efficiency analytics and data quality management at Deutsche Lufthansa AG
-    \end{itemize}
-}
-\subsection{Head of Mission Operations}
-\cvline{7/2018~--~2/2020}{Planetary Transportation Systems GmbH (formerly PTScientists GmbH)
-    \begin{itemize}
-		\item Lead of the Mission Analysis \& Flight Dynamics Team
-        \item Architect and project manager for the ground segment
-		\item Technical officer for operations support provided by ESOC% (flight dynamics, communications, flight and surface operations)
-    \end{itemize}
-}
-\subsection{Software Engineer}
-\cvline{2/2017~--~6/2018}{Telespazio VEGA Deutschland GmbH
-    \begin{itemize}
-        \item Implementation of an attitude tool for ASI's PRISMA mission
-        \item Evolution and maintenance of ESA's Universal Modelling Framework (UMF)
-        \item Validation of the EGS-CC Monitoring and Command Model kernel
-    \end{itemize}
-}
-\subsection{Freelance Consultant in Mission Analysis}
-\cvline{1/2014~--~10/2016}{ESOC -- European Space Operations Centre, European Space Agency%
-    \begin{itemize}
-        \item Design and development of a new software infrastructure for lunar mission analysis
-        % \item Maintenance and extension of the FASTOP software tool for launcher ascent trajectory optimization
-        % \item Evaluation of modern programming languages for next-generation astrodynamics systems
-    \end{itemize}
-}
-\subsection{Research Assistant in the Department of Computer Integrated Design (DiK)}
-\cvline{11/2013~--~10/2016}{Technische Universität Darmstadt%
-            \begin{itemize}
-                % \item Research in model-based engineering, data modelling, and computational science
-                \item Benchmarking of LOTAR-compliant archiving systems for Airbus Group
-                \item SCoPE (Smart Components within Smart Production Processes and Environments) project
-                % \begin{itemize}
-                %     \item Development of an integrated component data model in cooperation with two Brazilian universities (UNIMEP, Poli-USP)
-                % \end{itemize}
-                % \item Organisational and teaching support for the lecture \emph{Virtual Product Development C -- Product and Process Modelling}
-            \end{itemize}
-}
-\subsection{Internship and Master's Thesis in Mission Analysis}
-\cvline{11/2012~--~10/2013}{ESOC -- European Space Operations Centre, European Space Agency%
+% name
+\centerline{\Huge Helge Eichhorn}
+
+\vspace{5pt}
+
+% contact information
+\centerline{\href{mailto:helge@helgeeichhorn.de}{helge@helgeeichhorn.de} | \href{tel:+491718106299}{+49 171 8106299} | \href{https://helgeeichhorn.de}{helgeeichhorn.de} | \href{https://github.com/helgee}{github.com/helgee}}
+
+\vspace{-10pt}
+
+% skills section
+\section*{Skills}
+\textbf{Software Development -- Expert:} Julia, Python, TypeScript, JavaScript \\
+\textbf{Software Development -- Intermediate:} Rust, Java, C++, C, Fortran \\
+\textbf{Software Development -- Beginner:} Elixir, Elm, SQL \\
+\textbf{Space Mission Analysis and Design:} astrodynamics, constellation design, link budget analysis, interference analysis \\
+\textbf{CI/CD:} GitLab CI, GitHub Actions, Docker, Podman \\
+\textbf{AI/ML:} fastai, PyTorch, Keras
+
+\vspace{-6.5pt}
+
+% experience section
+\section*{Experience}
+\textbf{Independent Consultant,} \href{https://www.ksat.no}{KSAT -- Kongsberg Satellite Services} \hfill September 2025 -- Present \\
+\vspace{-9pt}
 \begin{itemize}
-    \item Development of the FASTOP software tool for launcher ascent trajectory optimization
-    \item Reconstruction of the Apollo 15 trajectory for the reevaluation of X-ray measurements
+  \item Provide mission analysis and constellation design consultancy and custom software development for integrating Lox astrodynamics and telecommunications analyses into FABRIC, the orchestrator for the \href{https://hyper.ksat.no}{HYPER} relay constellation.
 \end{itemize}
-}
-\newpage
 
-\section{University Education}
-% \subsection{Doctor's Degree in \enquote{Mechanical Engineering} -- Expected 2020}
-% \cvline{11/2013~--~present}{Technische Universität Darmstadt}
-% \cvline{}{Thesis~--~\emph{Model-Based Space Mission Design (working title)} \newline Advisor: Prof. Dr.-Ing. Reiner Anderl}
-
-\subsection{Master's Degree in \enquote{Mechanical and Process Engineering}}
-\cvline{10/2011~--~10/2013}{Technische Universität Darmstadt}
-\cvline{21/10/2013}{Master's Thesis~--~\emph{Knowledge-Based Simulation Models for the Payload Assessment of Launch Systems} \newline Advisor: Prof. Dr.-Ing. Reiner Anderl}
-\subsection{Bachelor's Degree in \enquote{Mechanical and Process Engineering}}
-\cvline{10/2007~--~9/2011}{Technische Universität Darmstadt}
-\cvline{25/5/2011}{Bachelor's Thesis~--~\emph{Image Post-Processing of the Impact of Super-Cooled Drops} \newline Advisor: Prof. Dr.-Ing. Cameron Tropea}
-\cvline{8/2008~--~10/2008}{Stay abroad: Kunglia Tekniska Högskolan (KTH) Stockholm, Sweden}
-
-\section{Civilian Service}
-\cvline{10/2006~--~6/2007}{Paramedic -- DRK Rettungsdienst Rheinhessen-Nahe gGmbH, Mainz}
-
-\section{Education}
-\cvline{8/1997~--~3/2006}{Rabanus-Maurus-Gymnasium, Mainz}
-\cvline{1/2003~--~6/2003}{Stay abroad: Belmont Secondary Highschool Victoria, B.C., Canada}
-
-\section{Additional Qualifications}
-
-\subsection{Language Skills}
-\cvline{German}{Native speaker}
-\cvline{English}{Fluent}
-
-\subsection{Software Development}
-\cvline{Expert}{Julia, Python, MATLAB, Fortran}
-\cvline{Intermediate}{TypeScript, JavaScript, Java, C/C++, Bash, Elixir, Rust}
-\cvline{Frameworks}{React, Phoenix LiveView}
-\subsection{General IT}
-\cvline{OS}{Linux, macOS, Windows}
-\cvline{other}{LaTeX, Microsoft Office, LibreOffice}
-
-\section{Relevant Publications}
+\textbf{Independent Consultant,} \href{https://www.libre.space/}{Libre Space Foundation} \hfill January 2023 -- December 2025 \\
+\vspace{-9pt}
 \begin{itemize}
-    \item Eichhorn, Helge; Steindorf, Lukas; Cano, Juan Luis: Astrodynamics.jl: A Julia-Based Open Source Framework for Orbital Mechanics. In: Proceedings of the 7th International Conference on Astrodynamics Tools and Techniques (ICATT 2018), Oberpfaffenhofen, Germany, 6-9 November, 2018.
-    \item Eichhorn, Helge; Cano, Juan Luis; McLean, Frazer; Anderl, Reiner: A Comparative Study of Programming Languages for Next-Generation Astrodynamics Systems. In: CEAS Space Journal (2017). \url{https://doi.org/10.1007/s12567-017-0170-8}.
-    \item Eichhorn, Helge; Anderl, Reiner: Plyades: A Python Library for Space Mission Design. In: Proceedings of the 8th European Conference on Python in Science (EuroSciPy 2015), Cambridge, United Kingdom, 28-29 August, 2015 (pp. 9-12).
+  \item Led the design and development of the open source \href{https://gitlab.com/librespacefoundation/ephemerista/ephemerista-simulator}{Ephemerista} Python library for satellite constellation design for the European Space Agency (ESA) within the ARTES programme (\href{https://resilience.esa.int/archives/projects/ephemerista}{1A.120}).
 \end{itemize}
-% \bigskip
-\bigskip
-\bigskip
-\bigskip
-\bigskip
-\bigskip
 
-Griesheim, \today
+\textbf{Software Engineer -- UAS Traffic Management,} \href{https://dfs.de/homepage/en/}{DFS Deutsche Flugsicherung GmbH} \hfill October 2022 -- August 2025 \\
+\vspace{-9pt}
+\begin{itemize}
+  \item Led the design and development of the React-based frontend of the ZEUS UAS (Unmanned Aerial Systems) Traffic Management System.
+  \item Re-designed and developed the \href{https://maptool-dipul.dfs.de/?language=en}{map tool for the German Digital Platform for Unmanned Aviation (Dipul)}.
+\end{itemize}
+
+\textbf{Principal Software Engineer,} \href{https://www.telespazio.de/en/}{Telespazio Germany GmbH} \hfill September 2020 -- September 2022 \\
+\vspace{-9pt}
+\begin{itemize}
+  \item Led the design and development of the Lunar Service Volume Simulator (LSIM) for ESA's Lunar Communications and Navigation Service (LCNS) study. LSIM was delivered as a Software as a Service (SaaS) solution and combined a frontend written in React providing interactive 3D visualizations with a backend written in Julia.
+  \item Maintained the operational simulator for the Galileo satellite navigation system.
+\end{itemize}
+
+\textbf{Software Engineer -- AI and Data Analytics,} \href{https://www.lufthansa-industry-solutions.com/de-en/}{Lufthansa Industry Solutions AS GmbH} \hfill March 2020 -- August 2020 \\
+\vspace{-9pt}
+\begin{itemize}
+  \item Initiated and led business development efforts in the space domain to help counteract the impacts of the COVID-19 pandemic.
+\end{itemize}
+
+\textbf{Head of Mission Operations,} PTS -- Planetary Transportation Systems GmbH \hfill July 2018 -- February 2020 \\
+\vspace{-9pt}
+\begin{itemize}
+  \item Built and led a team of three mission analysts and space engineers who went on to take leadership roles at companies such as Rocket Lab and OneWeb after PTS went bankrupt in early 2020.
+  \item Passed the Preliminary Design Review (PDR) of PTS' first mission, a lunar lander, with ESA and the German Aerospace Center (DLR).
+\end{itemize}
+
+\textbf{Software Engineer,} \href{https://www.telespazio.de/en/}{Telespazio VEGA Deutschland GmbH} \hfill February 2017 -- June 2018 \\
+\vspace{-9pt}
+\begin{itemize}
+  \item Developed an attitude generation tool for the Italian Space Agency's PRISMA satellite mission.
+  \item Maintained ESA's UMF (Unified Modelling Framework) for operational spacecraft simulator development.
+\end{itemize}
+
+\textbf{Research Assistant,} \href{https://www.maschinenbau.tu-darmstadt.de/plcm/fachgebiet_plcm/index.en.jsp}{TU Darmstadt -- Department of Computer Integrated Design} \hfill November 2013 -- October 2016 \\
+\vspace{-9pt}
+\begin{itemize}
+  \item Benchmarked digital engineering data archiving systems for all business units of the Airbus Group.
+\end{itemize}
+
+\textbf{Intern,} \href{https://www.esa.int/establishment/about-us/meet-us/sites-and-establishments/esa-esoc}{Mission Analysis -- European Space Operations Centre} \hfill November 2012 -- October 2013 \\
+\vspace{-9pt}
+\begin{itemize}
+  \item Developed the FASTOP (FASTOP AScent Trajectory OPtimizer) for rocket ascent trajectory optimization which was subsequently used at ESA for more than a decade.
+\end{itemize}
+
+\vspace{-18.5pt}
+
+% projects section
+\section*{Open Source Projects}
+\textbf{Lox} \hfill \href{https://github.com/lox-space/lox}{github.com/lox-space/lox} \\
+\vspace{-9pt}
+\begin{itemize}
+  \item Lead developer and maintainer of Lox, a Rust library for astrodynamics, constellation design and telecommunications.
+\end{itemize}
+
+\vspace{-18.5pt}
+
+% education section
+\section*{Education}
+\textbf{\href{https://www.tu-darmstadt.de/index.en.jsp}{Technische Universität Darmstadt}} -- M.Sc. in Mechanical and Process Engineering \hfill October 2013 \\
+\textbf{\href{https://www.tu-darmstadt.de/index.en.jsp}{Technische Universität Darmstadt}} -- B.Sc. in Mechanical and Process Engineering \hfill March 2011
+
 \end{document}
